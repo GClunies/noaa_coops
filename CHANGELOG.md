@@ -2,6 +2,13 @@
 
 This project follows [Semantic Versioning](https://semver.org/). Release PRs update this changelog before publication.
 
+## [1.0.1](https://github.com/GClunies/noaa_coops/compare/v1.0.0...v1.0.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* return the last hours of multi-block get_data() requests ([#147](https://github.com/GClunies/noaa_coops/issues/147)) ([049bb49](https://github.com/GClunies/noaa_coops/commit/049bb49b750953eb021bdc42fcc68bb0dcb68a35))
+
 ## [Unreleased]
 
 ## 1.0.0 (2026-09-18)
