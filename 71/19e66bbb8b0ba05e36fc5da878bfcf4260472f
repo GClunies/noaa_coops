@@ -1,0 +1,22 @@
+noaa_coops/station.py
+  s_19e3844b31ca7e::t_94bb1e7267217a 415
+tests/test_multi_block.py
+  s_19e3844b31ca7e::t_43d7576390936d 13,167-194
+  s_19e3844b31ca7e::t_52f1d48e9d1ee1 195-196
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7119e66bbb8b0ba05e36fc5da878bfcf4260472f",
+  "prompts": {},
+  "sessions": {
+    "s_19e3844b31ca7e": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "3ad12703d10d",
+        "model": "claude-opus-5.5"
+      },
+      "human_author": "Gregory Clunies <greg.clunies@gmail.com>"
+    }
+  }
+}
