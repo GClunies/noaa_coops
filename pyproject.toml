@@ -1,6 +1,6 @@
 [project]
 name = "noaa-coops"
-version = "1.0.0"
+version = "1.0.1"
 description = "Python wrapper for NOAA Tides & Currents Data and Metadata."
 readme = "README.md"
 license = "Apache-2.0"

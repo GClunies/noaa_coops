@@ -2,7 +2,7 @@ cff-version: 1.2.0
 title: noaa_coops
 message: If you use this software, please cite it as below.
 type: software
-version: 1.0.0
+version: 1.0.1
 authors:
   - family-names: Clunies
     given-names: Gregory
