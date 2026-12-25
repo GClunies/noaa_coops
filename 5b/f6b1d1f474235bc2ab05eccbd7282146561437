@@ -1,0 +1,18 @@
+.github/workflows/publish.yml
+  h_54e5c83907823d 91,109,141,180
+.github/workflows/pull_request.yml
+  h_54e5c83907823d 73,87,107
+.github/workflows/release.yml
+  h_54e5c83907823d 62
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5bf6b1d1f474235bc2ab05eccbd7282146561437",
+  "prompts": {},
+  "humans": {
+    "h_54e5c83907823d": {
+      "author": "Gregory Clunies <greg.clunies@gmail.com>"
+    }
+  }
+}
