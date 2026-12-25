@@ -1,0 +1,2 @@
+# mypy targets Python 3.11 (the support floor), so the env must hold the packages a 3.11 user resolves.
+3.11

@@ -17,6 +17,8 @@ That creates a `.venv/` and installs the runtime deps plus the dev toolchain
 (`pytest`, `pytest-cov`, `pytest-recording`, `mypy`, `ruff`, `responses`,
 type stubs).
 
+The `.python-version` file pins local development to Python 3.11, the support floor, so `mypy` matches CI.
+
 ## Running tests
 
 ```bash
