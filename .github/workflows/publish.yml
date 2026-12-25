@@ -184,5 +184,16 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           uv venv pypi-check
-          uv pip install --python pypi-check/bin/python --no-cache noaa-coops=="$VERSION"
+          # The PyPI index can lag the upload by a few minutes. --no-cache makes each attempt read the index fresh.
+          for ATTEMPT in {1..10}; do
+            if uv pip install --python pypi-check/bin/python --no-cache noaa-coops=="$VERSION"; then
+              break
+            fi
+            if (( ATTEMPT == 10 )); then
+              echo "::error::noaa-coops==$VERSION did not install from PyPI after 10 attempts"
+              exit 1
+            fi
+            echo "noaa-coops==$VERSION did not install; attempt $((ATTEMPT + 1)) of 10 in 30 seconds"
+            sleep 30
+          done
           pypi-check/bin/python -c "import noaa_coops; assert noaa_coops.__version__ == '$VERSION'; assert all(callable(getattr(noaa_coops, name)) for name in ('COOPSAPIError', 'Station', 'get_stations_from_bbox'))"
