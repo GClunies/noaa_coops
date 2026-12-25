@@ -10,6 +10,7 @@ Exercises the error-handling and concat path in the multi-block branch:
 from __future__ import annotations
 
 import logging
+from urllib.parse import parse_qs, urlparse
 
 import pytest
 import responses
@@ -161,6 +162,36 @@ def test_ceil_fix_no_spurious_extra_block() -> None:
     )
 
     assert len(responses.calls) == 2
+
+
+@responses.activate
+def test_partial_day_past_block_multiple_gets_extra_block() -> None:
+    """Hours past a whole multiple of the block size get their own block.
+
+    62 days 12 hours at a 31-day block size needs 3 blocks. Counting only
+    whole days gave 2 blocks and dropped the last 12 hours.
+    """
+    for ts in ["2015-01-15 00:00", "2015-02-15 00:00", "2015-03-04 06:00"]:
+        responses.add(
+            responses.GET, DATA_GETTER_URL_RE, json=_block_body(ts), status=200
+        )
+
+    station = _bare_station()
+    station.get_data(
+        begin_date="20150101 00:00",
+        end_date="20150304 12:00",
+        product="water_level",
+        datum="MLLW",
+        units="metric",
+        time_zone="gmt",
+    )
+
+    assert len(responses.calls) == 3
+    last_url = responses.calls[-1].request.url
+    assert last_url is not None
+    last_params = parse_qs(urlparse(last_url).query)
+    assert last_params["begin_date"] == ["20150304 00:00"]
+    assert last_params["end_date"] == ["20150304 12:00"]
 
 
 @responses.activate

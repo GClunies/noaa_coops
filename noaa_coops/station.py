@@ -412,7 +412,7 @@ class Station:
         """
         block_size = get_max_days(product, interval)
         delta = end_dt - begin_dt
-        num_blocks = math.ceil(delta.days / block_size)
+        num_blocks = math.ceil(delta / timedelta(days=block_size))
 
         blocks: list[pd.DataFrame] = []
         missing_blocks: list[dict[str, str]] = []
