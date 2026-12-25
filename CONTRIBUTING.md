@@ -120,18 +120,12 @@ Configure these services before merging the first release PR. Repository files c
 | GitHub merge configuration | Enable squash merges. Disable merge commits and rebase merges. Use the PR title and body for squash commit messages. |
 | GitHub branch protection | Require a pull request and current CI checks before merging to `main`. Include the PR title check. |
 | GitHub tag protection | Protect `v*` tags against updates and deletion. Allow the release workflow to create tags. |
-| GitHub environment `pypi` | Allow tags matching `v*` only. Require maintainer approval. |
-| GitHub environment `testpypi` | Allow branches matching `release-please--branches--main*` only. Require maintainer approval. |
+| GitHub environment `pypi` | Allow tags matching `v*` only. |
 | PyPI Trusted Publisher | Project `noaa-coops`, owner `GClunies`, repository `noaa_coops`, workflow `publish.yml`, environment `pypi`. |
-| TestPyPI Trusted Publisher | Project `noaa-coops`, owner `GClunies`, repository `noaa_coops`, workflow `test-publish.yml`, environment `testpypi`. |
 
-The workflows use `uv publish --trusted-publishing always`. They do not use `PYPI_TOKEN` or `TEST_PYPI_TOKEN`. After Trusted Publishing succeeds, remove the unused token secrets and revoke their tokens.
+The Publish workflow uses `uv publish --trusted-publishing always`. It needs no PyPI token secret.
 
 See the [PyPI registration guide](https://docs.pypi.org/trusted-publishers/adding-a-publisher/) and the [uv publication guide](https://docs.astral.sh/uv/guides/package/).
-
-### TestPyPI rehearsal
-
-Run **Test Publish** manually against the release PR branch before merging. Supply its full commit SHA as `expected_sha`. This optional rehearsal does not create a production release. TestPyPI requires its own Trusted Publisher registration.
 
 ### Failures and retries
 

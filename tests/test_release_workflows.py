@@ -69,7 +69,6 @@ def test_privileged_actions_are_pinned_and_publish_roles_are_split() -> None:
         for name in (
             "release.yml",
             "publish.yml",
-            "test-publish.yml",
             "pull_request.yml",
         )
     )
@@ -97,26 +96,6 @@ def test_publish_syncs_notes_from_the_tagged_changelog_before_oidc() -> None:
     assert "--release-notes" not in publish
     assert "needs: [validate, build, notes-sync]" in publish
     assert "set(noaa_coops.__all__)" not in publish
-
-
-def test_testpypi_accepts_only_the_canonical_open_release_pr() -> None:
-    rehearsal = workflow("test-publish.yml")
-
-    assert "github-actions[bot]" in rehearsal
-    assert "release-please--branches--main" in rehearsal
-    assert 'test "$HEAD_REPOSITORY" = "$GITHUB_REPOSITORY"' in rehearsal
-    assert 'test "$BASE" = main' in rehearsal
-    assert 'test "$STATE" = open' in rehearsal
-    assert 'test "$HEAD_SHA" = "$EXPECTED_SHA"' in rehearsal
-    assert 'test "$GITHUB_REF" = "refs/heads/$HEAD_REF"' in rehearsal
-    assert "git merge-base --is-ancestor origin/main" in rehearsal
-    assert "validate-repository --tag" in rehearsal
-    build_step = rehearsal.split("- name: Run release checks and build", 1)[1].split(
-        "- name: Retain immutable distributions", 1
-    )[0]
-    assert "EXPECTED_SHA: ${{ inputs.expected_sha }}" in build_step
-    assert "--no-deps --index-url https://test.pypi.org/simple" in rehearsal
-    assert "requirements.txt" in rehearsal
 
 
 def test_pr_title_check_reruns_on_edits_without_base_helper_dependency() -> None:
