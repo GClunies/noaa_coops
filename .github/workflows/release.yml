@@ -59,7 +59,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Install uv for release preparation
         if: ${{ steps.release.outputs.prs_created == 'true' }}
-        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.1.6
+        uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
       - name: Prepare release pull request
         if: ${{ steps.release.outputs.prs_created == 'true' }}
         id: prepare

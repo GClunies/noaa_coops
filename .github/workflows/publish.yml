@@ -88,7 +88,7 @@ jobs:
         with:
           ref: ${{ inputs.expected_sha }}
           persist-credentials: false
-      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.1.6
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
         with:
           enable-cache: true
           python-version: '3.11'
@@ -106,7 +106,7 @@ jobs:
         with:
           ref: ${{ inputs.expected_sha }}
           persist-credentials: false
-      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.1.6
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
       - name: Build and inspect distributions
         env:
           VERSION: ${{ needs.validate.outputs.version }}
@@ -138,7 +138,7 @@ jobs:
         with:
           name: ${{ needs.validate.outputs.artifact_name }}
           path: dist/
-      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.1.6
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
       - name: Publish distributions with PyPI trusted publishing
         run: uv publish --trusted-publishing always --check-url https://pypi.org/simple dist/*
 
@@ -177,7 +177,7 @@ jobs:
     needs: [validate, attach-assets]
     runs-on: ubuntu-latest
     steps:
-      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.1.6
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7.6.0
       - name: Install the exact release from PyPI outside the source tree
         env:
           VERSION: ${{ needs.validate.outputs.version }}
