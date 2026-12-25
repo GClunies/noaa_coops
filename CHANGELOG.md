@@ -9,8 +9,6 @@ This project follows [Semantic Versioning](https://semver.org/). Release PRs upd
 
 * return the last hours of multi-block get_data() requests ([#147](https://github.com/GClunies/noaa_coops/issues/147)) ([049bb49](https://github.com/GClunies/noaa_coops/commit/049bb49b750953eb021bdc42fcc68bb0dcb68a35))
 
-## [Unreleased]
-
 ## 1.0.0 (2026-09-18)
 
 These notes include the unpublished 0.5.0 work and later changes since PyPI 0.4.0.
